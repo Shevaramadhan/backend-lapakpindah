@@ -195,13 +195,13 @@ Lokasi tanpa sesi tetap muncul dengan angka 0, bukan error.
 
 | Status | Method & alamat | Body | Jawaban |
 |---|---|---|---|
-| ⏳ | `GET /evaluation/ranking?from=&to=` | – | `RankingItem[]` laba tertinggi dulu |
-| ⏳ | `GET /evaluation/trend?locationId=&period=daily\|weekly` | – | `TrendPoint[]` |
-| ⏳ | `GET /evaluation/report?from=&to=` | – | `Report` (bahan PDF; PDF dibuat di aplikasi) |
-| ⏳ | `GET /profit-targets` | – | `ProfitTarget[]` |
-| ⏳ | `POST /profit-targets` | `{ locationId, amount }` | 201 `ProfitTarget`; 409 jika lokasi sudah punya target |
-| ⏳ | `PUT /profit-targets/:id` | `{ amount }` | `ProfitTarget` |
-| ⏳ | `DELETE /profit-targets/:id` | – | 204 |
+| ✅ | `GET /evaluation/ranking?from=&to=` | – | `RankingItem[]` laba tertinggi dulu |
+| ✅ | `GET /evaluation/trend?locationId=&period=daily\|weekly` | – | `TrendPoint[]` |
+| ✅ | `GET /evaluation/report?from=&to=` | – | `Report` (bahan PDF; PDF dibuat di aplikasi) |
+| ✅ | `GET /profit-targets` | – | `ProfitTarget[]` |
+| ✅ | `POST /profit-targets` | `{ locationId, amount }` | 201 `ProfitTarget`; 409 jika lokasi sudah punya target |
+| ✅ | `PUT /profit-targets/:id` | `{ amount }` | `ProfitTarget` |
+| ✅ | `DELETE /profit-targets/:id` | – | 204 |
 
 `from`/`to` berformat tanggal `YYYY-MM-DD`, keduanya opsional.
 
@@ -232,3 +232,4 @@ FR-20 (notifikasi mingguan) cukup di aplikasi, tidak butuh endpoint.
 | Tanggal | Perubahan | Oleh |
 |---|---|---|
 | 2026-11-17 | Versi pertama | Koordinator |
+| 2026-12-01 | Endpoint Modul 4 (ranking, trend, report, profit-targets) selesai | Anggota 4 |
