@@ -15,12 +15,10 @@ sesiLokasiRoutes.post('/locations', locations.create);
 sesiLokasiRoutes.put('/locations/:id', locations.update);
 sesiLokasiRoutes.delete('/locations/:id', locations.remove);
 
-// FR-03 sesi jualan. /sessions/active SUDAH JADI karena dibutuhkan Modul 2 dan 3.
+// FR-03 sesi jualan. /sessions/active dibuat Koordinator untuk Modul 2 dan 3.
 // Daftarkan sebelum '/sessions/:id' agar "active" tidak dianggap ID.
 sesiLokasiRoutes.get('/sessions/active', sessions.active);
-
-// TODO Anggota 1 — lanjutkan di ./sessions/ dengan pola yang sama:
-//   GET  /sessions              riwayat sesi (filter ?locationId=)
-//   POST /sessions              buka sesi { locationId, plannedCloseAt }
-//                               + catat biaya tetap lokasi otomatis (FR-08, koordinasi Modul 2)
-//   POST /sessions/:id/close    tutup sesi
+sesiLokasiRoutes.get('/sessions', sessions.list); // riwayat (?locationId=)
+sesiLokasiRoutes.post('/sessions', sessions.open); // buka lapak + biaya tetap (FR-08)
+sesiLokasiRoutes.post('/sessions/:id/close', sessions.close); // tutup lapak
+sesiLokasiRoutes.put('/sessions/:id', sessions.correct); // koreksi jam buka/tutup
