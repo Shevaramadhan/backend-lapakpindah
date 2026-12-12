@@ -14,6 +14,20 @@ async function deleteUploadFile(receiptPhotoUrl) {
   await unlink(fullPath).catch(() => {});
 }
 
+async function requireEditableExpense(userId, expenseId) {
+  const existing = await repository.findById(userId, expenseId);
+  if (!existing) throw new HttpError(404, 'Pengeluaran tidak ditemukan');
+
+  const activeSession = await requireActiveSession(userId);
+  if (existing.sessionId !== activeSession.id) {
+    throw new HttpError(
+      409,
+      'Pengeluaran pada sesi yang sudah selesai tidak dapat diubah.',
+    );
+  }
+  return existing;
+}
+
 export async function list(req, res) {
   const rawSessionId = req.query.sessionId;
   let sessionId;
@@ -43,6 +57,7 @@ export async function create(req, res) {
 
 export async function update(req, res) {
   const id = parseId(req.params.id);
+  await requireEditableExpense(req.userId, id);
   const data = validateExpense(req.body);
   const expense = await repository.update(req.userId, id, data);
   if (!expense) throw new HttpError(404, 'Pengeluaran tidak ditemukan');
@@ -51,8 +66,7 @@ export async function update(req, res) {
 
 export async function remove(req, res) {
   const id = parseId(req.params.id);
-  const existing = await repository.findById(req.userId, id);
-  if (!existing) throw new HttpError(404, 'Pengeluaran tidak ditemukan');
+  const existing = await requireEditableExpense(req.userId, id);
 
   if (existing.isFixedCost) {
     throw new HttpError(409, 'Biaya tetap tidak dapat dihapus. Ubah di pengaturan lokasi.');
@@ -65,10 +79,12 @@ export async function remove(req, res) {
 
 export async function uploadReceipt(req, res) {
   const id = parseId(req.params.id);
-  const existing = await repository.findById(req.userId, id);
-  if (!existing) {
+  let existing;
+  try {
+    existing = await requireEditableExpense(req.userId, id);
+  } catch (error) {
     if (req.file) await deleteUploadFile(req.file.filename);
-    throw new HttpError(404, 'Pengeluaran tidak ditemukan');
+    throw error;
   }
 
   if (!req.file) {
@@ -87,8 +103,7 @@ export async function uploadReceipt(req, res) {
 
 export async function removeReceipt(req, res) {
   const id = parseId(req.params.id);
-  const existing = await repository.findById(req.userId, id);
-  if (!existing) throw new HttpError(404, 'Pengeluaran tidak ditemukan');
+  const existing = await requireEditableExpense(req.userId, id);
 
   const updated = await repository.updateReceiptUrl(req.userId, id, null);
   await deleteUploadFile(existing.receiptPhotoUrl);
