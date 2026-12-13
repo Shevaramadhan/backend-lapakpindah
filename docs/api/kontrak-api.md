@@ -155,18 +155,19 @@ Foto dibuka dengan `<alamat server tanpa /api/v1>` + `receiptPhotoUrl`.
 
 | Status | Method & alamat | Body | Jawaban |
 |---|---|---|---|
-| ⏳ | `GET /products` | – | `Product[]` |
-| ⏳ | `POST /products` | `{ name, sellingPrice }` | 201 `Product` |
-| ⏳ | `PUT /products/:id` | `{ name, sellingPrice, isActive }` | `Product` |
-| ⏳ | `DELETE /products/:id` | – | 204, atau 409 jika sudah pernah terjual |
-| ⏳ | `GET /location-prices?locationId=` | – | `LocationPrice[]` |
-| ⏳ | `PUT /location-prices` | `{ productId, locationId, price }` | `LocationPrice` (tambah atau ubah) |
-| ⏳ | `DELETE /location-prices/:id` | – | 204 |
-| ⏳ | `GET /sales?sessionId=` | – | `Sale[]`; tanpa `sessionId` = sesi aktif |
-| ⏳ | `POST /sales` | `{ productId, quantity }` | 201 `Sale`; 409 tanpa sesi aktif |
-| ⏳ | `DELETE /sales/:id` | – | 204 (koreksi salah catat) |
-| ⏳ 🔗 | `GET /sales/break-even` | – | `BreakEven` sesi aktif |
-| ⏳ | `POST /sales/break-even/notified` | – | 204 (FR-15) |
+| ✅ | `GET /products` | – | `Product[]` |
+| ✅ | `POST /products` | `{ name, sellingPrice }` | 201 `Product` |
+| ✅ | `PUT /products/:id` | `{ name, sellingPrice, isActive }` | `Product` |
+| ✅ | `DELETE /products/:id` | – | 204, atau 409 jika sudah pernah terjual |
+| ✅ | `GET /location-prices?locationId=` | – | `LocationPrice[]` |
+| ✅ | `PUT /location-prices` | `{ productId, locationId, price }` | `LocationPrice` (tambah atau ubah) |
+| ✅ | `DELETE /location-prices/:id` | – | 204 |
+| ✅ | `GET /sales?sessionId=` | – | `Sale[]`; tanpa `sessionId` = sesi aktif |
+| ✅ | `POST /sales` | `{ productId, quantity }` | 201 `Sale`; 409 tanpa sesi aktif |
+| ✅ | `PUT /sales/:id` | `{ quantity }` | `Sale` (ubah jumlah transaksi sesi aktif) |
+| ✅ | `DELETE /sales/:id` | – | 204 (koreksi salah catat) |
+| ✅ 🔗 | `GET /sales/break-even` | – | `BreakEven` sesi aktif |
+| ✅ | `POST /sales/break-even/notified` | – | 204 (FR-15) |
 
 **Harga ditentukan server** (FR-13): `POST /sales` memakai harga khusus lokasi
 sesi aktif jika ada, jika tidak memakai `sellingPrice`. Hasilnya disimpan di
@@ -237,3 +238,4 @@ FR-20 (notifikasi mingguan) cukup di aplikasi, tidak butuh endpoint.
 | 2026-12-01 | Endpoint Modul 4 (ranking, trend, report, profit-targets) selesai | Anggota 4 |
 | 2026-12-13 | Endpoint sesi Modul 1 (`GET/POST /sessions`, `POST /sessions/:id/close`, `PUT /sessions/:id`) selesai | Anggota 1 |
 | 2026-12-13 | Endpoint pengeluaran, riwayat (`GET /expenses/history`), biaya tetap, `applyFixedCosts`, & batas modal Modul 2 selesai | Anggota 2 |
+| 2026-12-13 | Endpoint produk, harga lokasi, penjualan (`PUT /sales/:id`), & break-even Modul 3 selesai — semua 4 modul lengkap di `main` | Anggota 3 |
