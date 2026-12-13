@@ -7,8 +7,7 @@ import { validateLogin } from './auth.validator.js';
 export async function login(req, res) {
   const { identifier, pin } = validateLogin(req.body);
   const user = await repository.findByIdentifier(identifier);
-  // Pesan yang sama untuk akun tidak ada dan PIN salah, agar tidak membocorkan
-  // nomor mana yang terdaftar.
+
   if (!user || !(await bcrypt.compare(pin, user.pinHash))) {
     throw new HttpError(401, 'Nomor/email atau PIN salah.');
   }

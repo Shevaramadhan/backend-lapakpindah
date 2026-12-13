@@ -18,7 +18,6 @@ function readTargetAmount(body, errors) {
   return amount;
 }
 
-// Memvalidasi body POST /profit-targets ({ locationId, amount }).
 export function validateCreateTarget(body) {
   const errors = {};
   const locationId = readPositiveInt(body, 'locationId', errors, {
@@ -29,7 +28,6 @@ export function validateCreateTarget(body) {
   return { locationId, amount };
 }
 
-// Memvalidasi body PUT /profit-targets/:id ({ amount }).
 export function validateUpdateTarget(body) {
   const errors = {};
   const amount = readTargetAmount(body, errors);

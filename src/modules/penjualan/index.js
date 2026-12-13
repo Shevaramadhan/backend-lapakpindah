@@ -24,7 +24,6 @@ function validateProduct(body, partial = false) {
   if (Object.keys(errors).length) throw new HttpError(422, 'Data produk tidak valid', errors);
 }
 
-// FR-11: CRUD katalog produk.
 penjualanRoutes.get('/products', async (req, res) => {
   const [rows] = await db.query('SELECT id, name, selling_price AS sellingPrice, is_active AS isActive FROM products WHERE user_id = ? ORDER BY name', [req.userId]);
   res.json(rows.map(productShape));
@@ -52,7 +51,6 @@ penjualanRoutes.delete('/products/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// FR-13: harga khusus per lokasi.
 penjualanRoutes.get('/location-prices', async (req, res) => {
   const locationId = req.query.locationId;
   if (!positiveInt(locationId)) throw new HttpError(422, 'locationId wajib berupa bilangan bulat positif', { locationId: 'Pilih lokasi yang valid' });
@@ -79,7 +77,6 @@ penjualanRoutes.delete('/location-prices/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// FR-12: riwayat dan pencatatan transaksi sesi aktif.
 penjualanRoutes.get('/sales', async (req, res) => {
   const session = await requireActiveSession(req.userId);
   const sessionId = req.query.sessionId === undefined ? session.id : idParam(req.query.sessionId);
@@ -102,7 +99,6 @@ penjualanRoutes.post('/sales', async (req, res) => {
   res.status(201).json(saleShape(rows[0]));
 });
 
-// Mengubah jumlah transaksi pada sesi aktif.
 penjualanRoutes.put('/sales/:id', async (req, res) => {
   const id = idParam(req.params.id);
   const { quantity } = req.body ?? {};
@@ -163,7 +159,6 @@ penjualanRoutes.delete('/sales/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// FR-14: total penjualan dibandingkan total pengeluaran sesi aktif.
 penjualanRoutes.get('/sales/break-even', async (req, res) => {
   const session = await requireActiveSession(req.userId);
   const [[sales]] = await db.query('SELECT COALESCE(SUM(quantity * unit_price), 0) AS totalSales FROM sales WHERE session_id = ?', [session.id]);

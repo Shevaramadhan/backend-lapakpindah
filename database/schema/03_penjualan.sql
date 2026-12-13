@@ -1,7 +1,3 @@
--- Pemilik: Anggota 3 — Modul 3 Pencatatan Penjualan (FR-11 s.d. FR-15)
--- Bergantung pada: locations, sales_sessions (Modul 1)
--- Dibaca Modul 4 (laba per sesi/lokasi).
-
 CREATE TABLE IF NOT EXISTS products (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   user_id       INT NOT NULL,
@@ -26,10 +22,8 @@ CREATE TABLE IF NOT EXISTS sales (
   session_id  INT NOT NULL,
   product_id  INT NOT NULL,
   quantity    INT NOT NULL,
-  -- Harga saat transaksi disalin agar riwayat tidak berubah saat harga diubah.
   unit_price  INT NOT NULL,
   recorded_at DATETIME NOT NULL,
   CONSTRAINT fk_sales_session FOREIGN KEY (session_id) REFERENCES sales_sessions (id) ON DELETE CASCADE,
-  -- RESTRICT: produk yang sudah terjual tidak boleh dihapus (FR-11).
   CONSTRAINT fk_sales_product FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;

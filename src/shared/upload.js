@@ -4,11 +4,6 @@ import multer from 'multer';
 import { config } from '../config/env.js';
 import { HttpError } from './http-error.js';
 
-// Penerima upload foto (dipakai Modul 2 untuk foto nota, FR-07).
-// Pemakaian di route:
-//   router.post('/expenses/:id/receipt', uploadImage.single('photo'), controller.uploadReceipt);
-// Lalu di controller: `/uploads/${req.file.filename}` disimpan ke receipt_photo_url.
-
 mkdirSync(config.uploadDir, { recursive: true });
 
 const allowed = new Set(['image/jpeg', 'image/png', 'image/webp']);

@@ -3,9 +3,6 @@ import { parseId } from '../../../shared/validate.js';
 import * as repository from './location.repository.js';
 import { validateLocation } from './location.validator.js';
 
-// Express 5 meneruskan error dari fungsi async ke errorHandler secara otomatis,
-// jadi controller tidak perlu try-catch.
-
 export async function list(req, res) {
   res.json(await repository.findAll(req.userId));
 }

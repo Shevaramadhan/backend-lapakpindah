@@ -10,19 +10,14 @@ import { pengeluaranRoutes } from './modules/pengeluaran/index.js';
 import { penjualanRoutes } from './modules/penjualan/index.js';
 import { sesiLokasiRoutes } from './modules/sesi_lokasi/index.js';
 
-// File bersama milik Koordinator. Semua modul SUDAH didaftarkan di bawah,
-// jadi anggota cukup mengisi src/modules/<modul>/index.js masing-masing
-// tanpa perlu mengubah file ini.
-
 export const app = express();
 
 app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
-// Foto nota (Modul 2) bisa dibuka di /uploads/<nama-file>.
+
 app.use('/uploads', express.static(config.uploadDir));
 
-// Cek apakah server dan database hidup. Berguna setelah deploy.
 app.get('/api/health', async (_req, res) => {
   try {
     await db.query('SELECT 1');
@@ -33,13 +28,13 @@ app.get('/api/health', async (_req, res) => {
 });
 
 const api = express.Router();
-api.use(authRoutes); // /auth/login tanpa token, /auth/me dengan token
+api.use(authRoutes);
 
-api.use(requireAuth); // semua endpoint di bawah ini wajib login
-api.use(sesiLokasiRoutes); // Modul 1: /locations, /sessions
-api.use(pengeluaranRoutes); // Modul 2: /expenses, /fixed-costs, /expense-limit
-api.use(penjualanRoutes); // Modul 3: /products, /location-prices, /sales
-api.use(evaluasiLokasiRoutes); // Modul 4: /evaluation, /profit-targets
+api.use(requireAuth);
+api.use(sesiLokasiRoutes);
+api.use(pengeluaranRoutes);
+api.use(penjualanRoutes);
+api.use(evaluasiLokasiRoutes);
 
 app.use('/api/v1', api);
 

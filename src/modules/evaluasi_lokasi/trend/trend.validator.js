@@ -3,7 +3,6 @@ import { readDateOnly } from '../ranking/ranking.validator.js';
 
 const ALLOWED_PERIODS = new Set(['daily', 'weekly']);
 
-// Memvalidasi query GET /evaluation/trend?locationId=&period=daily|weekly
 export function validateTrendQuery(query) {
   const errors = {};
 

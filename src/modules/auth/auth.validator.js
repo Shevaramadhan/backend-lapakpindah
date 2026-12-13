@@ -1,7 +1,5 @@
 import { readText, throwIfInvalid } from '../../shared/validate.js';
 
-// Sama dengan AuthRepository.normalizeIdentifier di Flutter:
-// email → huruf kecil; nomor WA → tanpa spasi/strip, "+62"/"62" menjadi "0".
 export function normalizeIdentifier(input) {
   const value = input.trim();
   if (value.includes('@')) return value.toLowerCase();

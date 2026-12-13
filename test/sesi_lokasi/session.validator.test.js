@@ -13,7 +13,6 @@ const now = new Date('2026-12-13T02:00:00.000Z');
 const minutes = (n) => n * 60 * 1000;
 const at = (offsetMs) => new Date(now.getTime() + offsetMs);
 
-/** Memeriksa error 422 dengan pesan pada kolom tertentu. */
 function rejects422(fn, field) {
   assert.throws(fn, (err) => {
     assert.equal(err.status, 422);
@@ -21,8 +20,6 @@ function rejects422(fn, field) {
     return true;
   });
 }
-
-// ── Buka lapak (POST /sessions) ──
 
 test('buka sesi valid: locationId & plannedCloseAt menjadi Date', () => {
   const result = validateOpenSession(
@@ -64,8 +61,6 @@ test('lokasi tanpa koordinat tidak bisa dibuka lapak', () => {
   assert.doesNotThrow(() => requireCoordinate({ latitude: -0.3051, longitude: 100.3692 }));
 });
 
-// ── Tutup lapak (POST /sessions/:id/close) ──
-
 test('tutup tanpa isi: jam tutup = sekarang, jam buka tidak diubah', () => {
   assert.deepEqual(validateCloseSession(undefined, now), { openedAt: null, closedAt: now });
   assert.deepEqual(validateCloseSession({}, now), { openedAt: null, closedAt: now });
@@ -81,8 +76,6 @@ test('tutup dengan koreksi jam buka & jam tutup', () => {
   rejects422(() => validateCloseSession({ closedAt: 'kemarin' }, now), 'closedAt');
 });
 
-// ── Koreksi jam (PUT /sessions/:id) ──
-
 test('koreksi jam: jam buka wajib, jam tutup opsional', () => {
   rejects422(() => validateCorrectTimes({}), 'openedAt');
   assert.deepEqual(validateCorrectTimes({ openedAt: '2026-12-13T01:00:00.000Z' }), {
@@ -91,8 +84,6 @@ test('koreksi jam: jam buka wajib, jam tutup opsional', () => {
   });
 });
 
-// ── Aturan urutan jam (dipakai tutup & koreksi) ──
-
 test('jam tutup harus setelah jam buka', () => {
   rejects422(() => checkSessionTimes({ openedAt: at(-minutes(30)), closedAt: at(-minutes(30)) }, now), 'closedAt');
   rejects422(() => checkSessionTimes({ openedAt: at(-minutes(30)), closedAt: at(-minutes(60)) }, now), 'closedAt');
@@ -100,16 +91,16 @@ test('jam tutup harus setelah jam buka', () => {
 });
 
 test('jam buka & jam tutup tidak boleh di masa depan (toleransi selisih jam HP)', () => {
-  // Masih dalam toleransi → diterima
+
   assert.doesNotThrow(() =>
     checkSessionTimes({ openedAt: at(-minutes(60)), closedAt: at(CLOCK_TOLERANCE_MS) }, now),
   );
-  // Lewat toleransi → ditolak
+
   rejects422(
     () => checkSessionTimes({ openedAt: at(-minutes(60)), closedAt: at(CLOCK_TOLERANCE_MS + 1000) }, now),
     'closedAt',
   );
   rejects422(() => checkSessionTimes({ openedAt: at(minutes(10)), closedAt: null }, now), 'openedAt');
-  // Sesi aktif (tanpa jam tutup) cukup cek jam buka
+
   assert.doesNotThrow(() => checkSessionTimes({ openedAt: at(-minutes(5)), closedAt: null }, now));
 });

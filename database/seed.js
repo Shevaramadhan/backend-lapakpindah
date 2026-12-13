@@ -1,5 +1,3 @@
-// Mengisi data demo dari database/seeds/*.sql. Aman dijalankan berulang
-// karena data demo memakai ID tetap dan INSERT IGNORE.
 import { readdir, readFile } from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 import { config } from '../src/config/env.js';

@@ -2,7 +2,6 @@ import { throwIfInvalid } from '../../../shared/validate.js';
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-// Memeriksa tanggal YYYY-MM-DD (termasuk tanggal kalender nyata, mis. menolak 2026-02-31).
 export function readDateOnly(query, field, errors, { label }) {
   const raw = query?.[field];
   if (raw === undefined || raw === null || raw === '') return null;
@@ -35,7 +34,6 @@ export function readDateOnly(query, field, errors, { label }) {
   return trimmed;
 }
 
-// Memvalidasi filter rentang tanggal opsional (?from=YYYY-MM-DD&to=YYYY-MM-DD).
 export function validateDateRange(query) {
   const errors = {};
   const from = readDateOnly(query, 'from', errors, { label: 'Tanggal mulai' });

@@ -1,8 +1,3 @@
-// Membuat database lalu menjalankan semua file di database/schema/ berurutan.
-//
-//   npm run db:migrate   → membuat tabel yang belum ada (data lama tetap)
-//   npm run db:fresh     → HAPUS database, buat ulang, lalu isi data demo.
-//                          Pakai ini setelah ada perubahan kolom dari teman.
 import { readdir, readFile } from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 import { config } from '../src/config/env.js';
@@ -26,7 +21,7 @@ try {
       console.log(`Database "${config.db.name}" dihapus.`);
     } catch (err) {
       if (err.code !== 'ER_DBACCESS_DENIED_ERROR') throw err;
-      // User non-root (misalnya di Docker/VPS): kosongkan semua tabel di dalam database.
+
       await connection.query(`USE \`${config.db.name}\``);
       const [tables] = await connection.query('SHOW TABLES');
       await connection.query('SET FOREIGN_KEY_CHECKS = 0');

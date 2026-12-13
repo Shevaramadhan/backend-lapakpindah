@@ -1,8 +1,6 @@
 import * as rankingRepository from '../ranking/ranking.repository.js';
 import { validateDateRange } from '../ranking/ranking.validator.js';
 
-// GET /evaluation/report?from=&to=
-// Mengembalikan ringkasan data evaluasi sebagai bahan cetak PDF di aplikasi Flutter.
 export async function show(req, res) {
   const range = validateDateRange(req.query);
   const ranking = await rankingRepository.getRanking(req.userId, range);

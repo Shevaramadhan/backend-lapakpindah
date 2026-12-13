@@ -1,20 +1,18 @@
 import { db } from '../../../config/db.js';
 
-// Mengubah Date/ISO string menjadi YYYY-MM-DD (UTC), atau Senin minggu tersebut untuk weekly.
 export function toPeriodStart(dateValue, period) {
   const date = dateValue instanceof Date ? dateValue : new Date(dateValue);
   const utc = new Date(
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
   );
   if (period === 'weekly') {
-    // getUTCDay(): Minggu = 0, Senin = 1, ..., Sabtu = 6 → geser ke Senin.
+
     const offsetFromMonday = (utc.getUTCDay() + 6) % 7;
     utc.setUTCDate(utc.getUTCDate() - offsetFromMonday);
   }
   return utc.toISOString().slice(0, 10);
 }
 
-// Mengelompokkan laba sesi per hari atau per minggu (terurut dari lama ke baru).
 export function groupTrendPoints(sessions, period) {
   const totals = new Map();
   for (const session of sessions) {

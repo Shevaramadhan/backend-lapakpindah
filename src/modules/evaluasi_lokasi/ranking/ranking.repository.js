@@ -1,8 +1,5 @@
 import { db } from '../../../config/db.js';
 
-// FR-16: Menggabungkan lokasi dengan agregat penjualan & pengeluaran per sesi.
-// Penjualan dan pengeluaran diagregasi per session_id secara terpisah agar tidak
-// terjadi perkalian baris (double-counting) ketika satu sesi punya banyak transaksi.
 export async function getRanking(userId, { from = null, to = null } = {}) {
   const sessionFilters = ['s.user_id = ?'];
   const params = [userId];
@@ -50,7 +47,6 @@ export async function getRanking(userId, { from = null, to = null } = {}) {
     params,
   );
 
-  // Lokasi tanpa sesi tetap dikembalikan dengan angka 0 (hindari pembagian dengan nol).
   const items = rows.map((row) => {
     const sessionCount = Number(row.sessionCount);
     const totalSales = Number(row.totalSales);
@@ -70,7 +66,6 @@ export async function getRanking(userId, { from = null, to = null } = {}) {
     };
   });
 
-  // Peringkat: rata-rata laba per sesi tertinggi dulu, lalu total laba, lalu nama.
   items.sort(
     (a, b) =>
       b.averageProfitPerSession - a.averageProfitPerSession ||

@@ -11,8 +11,6 @@ import {
 } from '../../src/modules/evaluasi_lokasi/trend/trend.repository.js';
 import { validateTrendQuery } from '../../src/modules/evaluasi_lokasi/trend/trend.validator.js';
 
-// ── Validator rentang tanggal (FR-16 & FR-19) ──
-
 test('validateDateRange menerima filter kosong maupun rentang YYYY-MM-DD valid', () => {
   assert.deepEqual(validateDateRange({}), { from: null, to: null });
   assert.deepEqual(
@@ -35,8 +33,6 @@ test('validateDateRange menolak format salah, tanggal kalender palsu, dan rentan
     (err) => err.status === 422 && Boolean(err.errors.to),
   );
 });
-
-// ── Validator & pengelompokan tren (FR-17) ──
 
 test('validateTrendQuery default period=daily dan menolak locationId/period tidak valid', () => {
   assert.deepEqual(validateTrendQuery({ locationId: '1' }), {
@@ -63,8 +59,7 @@ test('validateTrendQuery default period=daily dan menolak locationId/period tida
 });
 
 test('groupTrendPoints mengelompokkan sesi harian dan mingguan (mulai Senin) secara urut', () => {
-  // 2026-11-18 = Rabu, 2026-11-22 = Minggu → keduanya minggu Senin 2026-11-16
-  // 2026-11-23 = Senin → minggu baru 2026-11-23
+
   assert.equal(toPeriodStart('2026-11-18T10:00:00.000Z', 'weekly'), '2026-11-16');
   assert.equal(toPeriodStart('2026-11-22T10:00:00.000Z', 'weekly'), '2026-11-16');
   assert.equal(toPeriodStart('2026-11-23T01:00:00.000Z', 'weekly'), '2026-11-23');
@@ -87,8 +82,6 @@ test('groupTrendPoints mengelompokkan sesi harian dan mingguan (mulai Senin) sec
     { periodStart: '2026-11-23', profit: 50000 },
   ]);
 });
-
-// ── Validator CRUD target laba (FR-18) ──
 
 test('validateCreateTarget menerima nominal >= 100000 dan menolak nominal kecil/pecahan', () => {
   assert.deepEqual(validateCreateTarget({ locationId: 1, amount: 150000 }), {
