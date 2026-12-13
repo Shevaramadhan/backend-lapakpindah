@@ -115,19 +115,20 @@ Semua pengeluaran dicatat ke **sesi aktif**. Tanpa sesi aktif → 409.
 
 | Status | Method & alamat | Body | Jawaban |
 |---|---|---|---|
-| ⏳ | `GET /expenses?sessionId=` | – | `Expense[]`; tanpa `sessionId` = sesi aktif |
-| ⏳ | `POST /expenses` | `{ description, amount, category }` | 201 `Expense` |
-| ⏳ | `PUT /expenses/:id` | sama dengan POST | `Expense` |
-| ⏳ | `DELETE /expenses/:id` | – | 204 |
-| ⏳ | `POST /expenses/:id/receipt` | multipart, field `photo` (JPG/PNG/WEBP, maks 5 MB) | `Expense` dengan `receiptPhotoUrl` |
-| ⏳ | `DELETE /expenses/:id/receipt` | – | `Expense` dengan `receiptPhotoUrl: null` |
-| ⏳ | `GET /fixed-costs?locationId=` | – | `FixedCost[]` |
-| ⏳ | `POST /fixed-costs` | `{ locationId, description, amount }` | 201 `FixedCost` |
-| ⏳ | `PUT /fixed-costs/:id` | `{ description, amount }` | `FixedCost` |
-| ⏳ | `DELETE /fixed-costs/:id` | – | 204 |
-| ⏳ | `GET /expense-limit` | – | `ExpenseLimit` sesi aktif |
-| ⏳ | `PUT /expense-limit` | `{ limitAmount }` | `ExpenseLimit` |
-| ⏳ | `POST /expense-limit/notified` | – | 204 (FR-10: tandai notifikasi sudah muncul) |
+| ✅ | `GET /expenses?sessionId=` | – | `Expense[]`; tanpa `sessionId` = sesi aktif |
+| ✅ | `GET /expenses/history` | – | `ExpenseHistoryGroup[]` (dikelompokkan per sesi: `{ session, expenses, total }`, terbaru dulu) |
+| ✅ | `POST /expenses` | `{ description, amount, category }` | 201 `Expense` |
+| ✅ | `PUT /expenses/:id` | sama dengan POST | `Expense` (409 jika bukan sesi aktif) |
+| ✅ | `DELETE /expenses/:id` | – | 204 (409 jika biaya tetap / bukan sesi aktif) |
+| ✅ | `POST /expenses/:id/receipt` | multipart, field `photo` (JPG/PNG/WEBP, maks 5 MB) | `Expense` dengan `receiptPhotoUrl` |
+| ✅ | `DELETE /expenses/:id/receipt` | – | `Expense` dengan `receiptPhotoUrl: null` |
+| ✅ | `GET /fixed-costs?locationId=` | – | `FixedCost[]` |
+| ✅ | `POST /fixed-costs` | `{ locationId, description, amount }` | 201 `FixedCost` |
+| ✅ | `PUT /fixed-costs/:id` | `{ description, amount }` | `FixedCost` |
+| ✅ | `DELETE /fixed-costs/:id` | – | 204 |
+| ✅ | `GET /expense-limit` | – | `ExpenseLimit` sesi aktif |
+| ✅ | `PUT /expense-limit` | `{ limitAmount }` | `ExpenseLimit` |
+| ✅ | `POST /expense-limit/notified` | – | 204 (FR-10: tandai notifikasi sudah muncul) |
 
 `category`: `bahanBaku`, `operasional`, `sewaRetribusi`, `kemasan`, `lainnya`
 (sama dengan enum `ExpenseCategory` di Flutter).
@@ -235,3 +236,4 @@ FR-20 (notifikasi mingguan) cukup di aplikasi, tidak butuh endpoint.
 | 2026-11-17 | Versi pertama | Koordinator |
 | 2026-12-01 | Endpoint Modul 4 (ranking, trend, report, profit-targets) selesai | Anggota 4 |
 | 2026-12-13 | Endpoint sesi Modul 1 (`GET/POST /sessions`, `POST /sessions/:id/close`, `PUT /sessions/:id`) selesai | Anggota 1 |
+| 2026-12-13 | Endpoint pengeluaran, riwayat (`GET /expenses/history`), biaya tetap, `applyFixedCosts`, & batas modal Modul 2 selesai | Anggota 2 |
