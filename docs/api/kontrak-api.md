@@ -82,9 +82,10 @@ Status: ✅ sudah jadi di `main` · ⏳ belum dikerjakan
 | ✅ | `PUT /locations/:id` | sama dengan POST | `Location` |
 | ✅ | `DELETE /locations/:id` | – | 204, atau 409 jika sudah punya sesi |
 | ✅ 🔗 | `GET /sessions/active` | – | `ActiveSession` atau `null` |
-| ⏳ | `GET /sessions?locationId=` | – | `Session[]` terbaru dulu |
-| ⏳ | `POST /sessions` | `{ locationId, plannedCloseAt }` | 201 `Session`; 409 jika masih ada sesi aktif |
-| ⏳ | `POST /sessions/:id/close` | – | `Session` |
+| ✅ | `GET /sessions?locationId=` | – | `Session[]` terbaru dulu (filter opsional `?locationId=`) |
+| ✅ | `POST /sessions` | `{ locationId, plannedCloseAt }` | 201 `Session` (+ biaya tetap lokasi tercatat otomatis); 422 jika lokasi belum punya koordinat; 409 jika masih ada sesi aktif |
+| ✅ | `POST /sessions/:id/close` | `{ openedAt?, closedAt? }` (opsional) | `Session` (`openedAt` untuk koreksi jam buka; jika `closedAt` kosong dipakai jam sekarang) |
+| ✅ | `PUT /sessions/:id` | `{ openedAt, closedAt? }` | `Session` (koreksi jam dari Riwayat Sesi; sesi selesai wajib kirim `closedAt`) |
 
 ```json
 // Location
@@ -233,3 +234,4 @@ FR-20 (notifikasi mingguan) cukup di aplikasi, tidak butuh endpoint.
 |---|---|---|
 | 2026-11-17 | Versi pertama | Koordinator |
 | 2026-12-01 | Endpoint Modul 4 (ranking, trend, report, profit-targets) selesai | Anggota 4 |
+| 2026-12-13 | Endpoint sesi Modul 1 (`GET/POST /sessions`, `POST /sessions/:id/close`, `PUT /sessions/:id`) selesai | Anggota 1 |
