@@ -6,7 +6,15 @@ import { HttpError } from './http-error.js';
 
 mkdirSync(config.uploadDir, { recursive: true });
 
-const allowed = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const allowed = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+const allowedExt = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+
+export function isAllowedImageUpload(file) {
+  const mime = (file?.mimetype || '').toLowerCase();
+  if (allowed.has(mime)) return true;
+  const ext = path.extname(file?.originalname || '').toLowerCase();
+  return (!mime || mime === 'application/octet-stream') && allowedExt.has(ext);
+}
 
 export const uploadImage = multer({
   storage: multer.diskStorage({
@@ -18,7 +26,7 @@ export const uploadImage = multer({
   }),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (allowed.has(file.mimetype)) cb(null, true);
+    if (isAllowedImageUpload(file)) cb(null, true);
     else cb(new HttpError(422, 'File harus gambar JPG, PNG, atau WEBP'));
   },
 });

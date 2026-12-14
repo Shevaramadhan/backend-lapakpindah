@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { isAllowedImageUpload } from '../../src/shared/upload.js';
 import {
   parseId,
   readDateTime,
@@ -47,4 +48,13 @@ test('parseId hanya menerima bilangan bulat positif', () => {
   assert.equal(parseId('12'), 12);
   assert.throws(() => parseId('abc'), (err) => err.status === 400);
   assert.throws(() => parseId('0'), (err) => err.status === 400);
+});
+
+test('isAllowedImageUpload menerima mimetype gambar dan fallback octet-stream berekstensi gambar', () => {
+  assert.equal(isAllowedImageUpload({ mimetype: 'image/jpeg', originalname: 'nota.jpg' }), true);
+  assert.equal(isAllowedImageUpload({ mimetype: 'image/png', originalname: 'nota.png' }), true);
+  assert.equal(isAllowedImageUpload({ mimetype: 'image/webp', originalname: 'nota.webp' }), true);
+  assert.equal(isAllowedImageUpload({ mimetype: 'application/octet-stream', originalname: 'CAP123.JPG' }), true);
+  assert.equal(isAllowedImageUpload({ mimetype: 'application/octet-stream', originalname: 'doc.pdf' }), false);
+  assert.equal(isAllowedImageUpload({ mimetype: 'application/pdf', originalname: 'nota.pdf' }), false);
 });
