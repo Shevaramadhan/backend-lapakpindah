@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Script update backend LapakPindah di VPS (aman: tidak menghapus data database).
-# Pemakaian:
-#   ./deploy.sh              # mode standar VPS (API + MySQL Docker + Caddy HTTPS)
-#   ./deploy.sh --no-caddy   # tanpa Caddy (VPS sudah punya Nginx/Caddy sendiri)
-#   ./deploy.sh --host-db    # tanpa Caddy & memakai MySQL/MariaDB host VPS (mis. aaPanel)
-
 MODE="full"
 if [[ "${1:-}" == "--no-caddy" ]]; then
   MODE="no-caddy"

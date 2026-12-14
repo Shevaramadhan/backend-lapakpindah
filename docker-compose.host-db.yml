@@ -1,6 +1,3 @@
-# Override untuk VPS yang sudah memiliki MySQL/MariaDB di host (misalnya aaPanel).
-# Dipakai lewat:
-#   docker compose -f docker-compose.yml -f docker-compose.host-db.yml up -d --build --no-deps api
 services:
   api:
     depends_on: !reset []
